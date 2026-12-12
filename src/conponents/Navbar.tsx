@@ -11,6 +11,7 @@ const Navbar = () => {
   const [eye, seteye] = useState(true)
   const [emailError, setEmailError] = useState(false)
   const [loginError, setLoginError] = useState("")
+  const [working, setWorking] = useState(false)
   
   const { user, loading, logIn, signUp, logout } = useAuth();
 
@@ -28,7 +29,8 @@ const Navbar = () => {
     const isValidGmail = login.email.trim().toLowerCase().endsWith("@gmail.com")
     setEmailError(!isValidGmail)
     try {
-      if (login.email.trim().endsWith("@gmail.com") && login.password.trim().length >= 8) {
+      if (isValidGmail && login.password.trim().length >= 8) {
+        setWorking(true)
         await logIn(login.email,login.password);
         setLogin({ email: "", password: "" });
         setshowLogin(false)
@@ -39,6 +41,8 @@ const Navbar = () => {
     } catch (err) {
       console.error(err, "Login failed")
       setLoginError(err instanceof Error ? err.message : "Login failed. Please try again.")
+    } finally {
+      setWorking(false)
     }
 
   }
@@ -48,6 +52,7 @@ const Navbar = () => {
     setEmailError(!isValidGmail)
     try {
       if (isValidGmail && login.password.trim().length >= 8) {
+        setWorking(true)
         await signUp(login.email, login.password)
         setshowSignin(false)
         setLogin({ email: "", password: "" })
@@ -56,6 +61,8 @@ const Navbar = () => {
       }
     } catch (err) {
       console.error("Sign up failed:", err)
+    } finally {
+      setWorking(false)
     }
   }
 
@@ -138,8 +145,8 @@ const Navbar = () => {
               </span>
             </div>
 
-            <button onClick={signupSubmit} className="w-full cursor-pointer active:scale-95 rounded bg-green-700 p-2 font-bold text-white">
-              Sign Up
+            <button onClick={signupSubmit} className="w-full cursor-pointer active:scale-95 rounded bg-green-700 p-2 font-bold text-white ">
+             { working? <img className="justify-self-center" src="/loading.svg"  /> : <p>Sign Up</p> }
             </button>
 
           </section>
@@ -191,7 +198,7 @@ const Navbar = () => {
             )}
 
             <button onClick={loginSubmit} className="w-full cursor-pointer active:scale-95 rounded bg-green-700 p-2 font-bold text-white">
-              Log In
+               { working? <img className="justify-self-center" src="/loading.svg"  /> : <p>Log In</p> }
             </button>
 
           </section>
