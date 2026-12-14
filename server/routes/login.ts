@@ -34,7 +34,7 @@ loginAUth.post("/login", async (req, res) => {
                 jwtSecret,
                 { expiresIn: "7d" }
             );
-// jwt cookie is added and the expiry limit is 7 days
+        // jwt cookie is added and the expiry limit is 7 days
             res.cookie("token", token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
@@ -51,6 +51,8 @@ loginAUth.post("/login", async (req, res) => {
         return res.status(500).send({ data: "something went wrong" })
     }
 })
+
+// Logout route. deletes the cookie 
 
 loginAUth.post("/logout", (_req, res) => {
     res.clearCookie("token", {
